@@ -25,6 +25,10 @@
 ### RELEASE VERSIONS
 ###
 
+- version: "42.6"
+  date: 2026-12-08
+  status: stable
+
 - version: "42.5"
   date: 2026-11-24
   status: stable
