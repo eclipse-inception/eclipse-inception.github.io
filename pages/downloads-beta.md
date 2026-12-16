@@ -57,6 +57,30 @@ using `java -jar inception-app-webapp-{{ beta.version }}-standalone.jar`.
 INCEpTION stores its database and files in a directory called `.inception` under your home
 directory.
 
+{% comment %}
+Releases before 43.0 were signed with a maintainer's personal key, not the project key, so the
+section below applies from 43.0 on only.
+{% endcomment %}
+{% assign beta_major = beta.version | split: "." | first | plus: 0 %}
+{% if beta_major >= 43 %}
+### Verifying your download
+
+The [checksum file]({{ release_url }}/download/inception-{{ beta.version }}/SHA512SUMS) lists the
+SHA-512 checksums of all downloads. The executable JAR, the installers and the checksum file are
+signed with the project key of Eclipse INCEpTION:
+
+* Key: `Eclipse INCEpTION Project <inception-dev@eclipse.org>`
+* Fingerprint: `016C CAA9 E6A8 762C FE45 B1E9 2440 52BA A22A D2A2`
+
+The [administrator guide]({{ beta.admin_guide_url | default: unstable.admin_guide_url }}#sect_installation_verify)
+describes how to verify a download with GnuPG.
+
+The installers are not code-signed yet, until the Eclipse Foundation provides the infrastructure for
+it. On macOS, the first time you open INCEpTION, go to *System Settings* > *Privacy & Security* and
+choose *Open Anyway*. On Windows, if a warning about an unknown publisher appears, choose
+*More info* and *Run anyway*.
+{% endif %}
+
 ### Docker
 
 The recommended way to run INCEpTION via Docker is with Docker Compose. Copy the
